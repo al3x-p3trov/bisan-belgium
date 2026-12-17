@@ -1,0 +1,744 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bisan Belgium — Foldable E-Bikes for Belgian Commuters</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0F2942',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6F7F4',
+        'light-on-primary-container': '#082F2A',
+        'light-secondary': '#2B302D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E6E9E6',
+        'light-on-secondary-container': '#1A1C1A',
+        'light-tertiary': '#0D9488',
+        'light-on-tertiary': '#1D1D1D',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#082F2A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E8ECE9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F8F6',
+        'light-surface-container': '#EEF1EE',
+        'light-surface-container-high': '#E4E8E5',
+        'light-surface-container-highest': '#DCE1DD',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#E4E8E5',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#D0D6D1',
+        'light-inverse-surface': '#1A1C1A',
+        'light-inverse-on-surface': '#F6F8F6',
+        'light-inverse-primary': '#A5D0B9',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#D8EAE0',
+        'dark-secondary': '#C6C9C6',
+        'dark-on-secondary': '#1A1C1A',
+        'dark-secondary-container': '#343936',
+        'dark-on-secondary-container': '#E6E9E6',
+        'dark-tertiary': '#8AB49E',
+        'dark-on-tertiary': '#002114',
+        'dark-tertiary-container': '#274E3D',
+        'dark-on-tertiary-container': '#C1ECD4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E8ECE9',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#343835',
+        'dark-surface-container-lowest': '#0C0E0C',
+        'dark-surface-container-low': '#181B19',
+        'dark-surface-container': '#1F2320',
+        'dark-surface-container-high': '#282C29',
+        'dark-surface-container-highest': '#323633',
+        'dark-on-surface': '#E8ECE9',
+        'dark-surface-variant': '#2B322E',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#3A403C',
+        'dark-inverse-surface': '#E8ECE9',
+        'dark-inverse-on-surface': '#1A1C1A',
+        'dark-inverse-primary': '#1B4332',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Mark -->
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">electric_bike</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">Bisan Belgium</span>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#why-bike" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-i18n="nav_why">
+            <span data-design-text-token="label-lg">Why Bike</span>
+          </a>
+          <a href="#time-money" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-i18n="nav_savings">
+            <span data-design-text-token="label-lg">Time &amp; Money</span>
+          </a>
+          <a href="#models" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-i18n="nav_models">
+            <span data-design-text-token="label-lg">Models</span>
+          </a>
+          <a href="#employer-partner" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-i18n="nav_employers">
+            <span data-design-text-token="label-lg">For Employers</span>
+          </a>
+          <a href="./calculator.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-i18n="nav_calculator">
+            <span data-design-text-token="label-lg">Savings Calculator</span>
+          </a>
+        </nav>
+
+        <!-- Language Switcher & Header Action -->
+        <div class="flex items-center gap-gutter-md">
+          <div role="group" aria-label="Language switcher" class="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant p-gutter-xs">
+            <button type="button" data-lang="nl" onclick="setLanguage(&#39;nl&#39;)" class="lang-btn px-3 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-light-on-surface" aria-pressed="false">
+              <span data-design-text-token="label-sm">NL</span>
+            </button>
+            <button type="button" data-lang="fr" onclick="setLanguage(&#39;fr&#39;)" class="lang-btn px-3 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-light-on-surface" aria-pressed="false">
+              <span data-design-text-token="label-sm">FR</span>
+            </button>
+            <button type="button" data-lang="en" onclick="setLanguage(&#39;en&#39;)" class="lang-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change" aria-pressed="true">
+              <span data-design-text-token="label-sm">EN</span>
+            </button>
+          </div>
+
+          <a href="#employer-partner" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg" data-i18n="nav_cta">Partner with Bisan</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 1. Hero Section -->
+      <section class="border-b border-light-outline-variant bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section md:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <!-- Hero Copy -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">corporate_fare</span>
+                <span data-design-text-token="label-sm">B2B &amp; Employee Mobility · Belgium</span>
+              </span>
+            </div>
+
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" data-i18n="hero_title" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Replace your company car with the future of commuting.</h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" data-i18n="hero_subtitle" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Company bikes and foldable commuter e-bikes for Belgium—unlocking tax-free €0.37/km cycling allowances, corporate leasing, eco-vouchers, and free SNCB/NMBS rail travel.</p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="#models" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg" data-i18n="hero_cta_primary">Explore Models</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#employer-partner" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:border-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
+                <span data-design-text-token="label-lg" data-i18n="hero_cta_secondary">Ask Your Employer to Partner</span>
+              </a>
+            </div>
+
+            <!-- Commuter & B2B Proof Strip -->
+            <div class="w-full pt-gutter-lg mt-gutter-sm border-t border-light-outline-variant grid grid-cols-3 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">€0.37/km</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tax-free allowance</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">€0</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">SNCB/NMBS fold fee</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">100%</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Employer deductible</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Image -->
+          <div class="lg:col-span-6">
+            <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+              <img src="./images/bisan-hero-railway-platform.jpg" alt="Bisan dark forest green 20-inch foldable electric bicycle on a Belgian railway platform" class="w-full aspect-[4/3] object-cover">
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2. Why Foldable E-Bike Instead of a Car -->
+      <section id="why-bike" class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-lg">
+            <div>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg" data-i18n="why_title">
+                Why commute by foldable e-bike instead of a car
+              </h2>
+            </div>
+            <a href="#employer-partner" class="font-label text-label-lg text-light-primary hover:underline flex-shrink-0" data-i18n="callout_cta">
+              <span data-design-text-token="label-lg">Ask your employer to partner →</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-stretch">
+            <article class="h-full flex flex-col gap-gutter-xs p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">traffic</span>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Skip Traffic &amp; Parking</h3>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Bypass Ring gridlock and €250+/mo urban parking fees.
+              </p>
+            </article>
+
+            <article class="h-full flex flex-col gap-gutter-xs p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">account_balance_wallet</span>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Up to €0.37/km Tax-Free</h3>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Plus Cyclis, o2o, B2Bike leasing &amp; ecocheques accepted.
+              </p>
+            </article>
+
+            <article class="h-full flex flex-col gap-gutter-xs p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">corporate_fare</span>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">100% Employer Deductible</h3>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Full corporate tax deductibility on Belgian company bikes.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Time & Money Saved Comparison Block -->
+      <section id="time-money" class="bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-lg">
+            <div class="max-w-2xl">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg" data-i18n="savings_title">
+                Time &amp; money saved every workday
+              </h2>
+            </div>
+            <a href="./calculator.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-light-primary hover:text-light-primary flex-shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">calculate</span>
+              <span data-design-text-token="label-lg" data-i18n="savings_calc_cta">Open Savings Calculator</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+
+            <!-- Comparison A: Time Saved -->
+            <article class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-md bg-light-surface-container-low border border-light-outline-variant">
+              <div class="flex-1 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                    <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+                      <span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>
+                      <span>Time Saved Every Workday</span>
+                    </span>
+                    <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">8 km one-way · 200 days/yr</span>
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-headline-lg-mobile md:text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">
+                      Save ~76 hours per year
+                    </h3>
+                    <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
+                      Save ~23 min per round trip commute (16 km total)
+                    </p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+                  <div class="h-full p-gutter-md rounded bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Non-Electric Folder</span>
+                    <div>
+                      <span class="block font-mono text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">~69 min / day</span>
+                      <span class="block font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">~14 km/h avg.</span>
+                    </div>
+                  </div>
+                  <div class="h-full p-gutter-md rounded bg-light-surface border border-light-primary flex flex-col justify-between gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Bisan Foldable E-Bike</span>
+                    <div>
+                      <span class="block font-mono text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">~46 min / day</span>
+                      <span class="block font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">~21 km/h avg.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Get nearly 9.5 full workdays of free time back each year</p>
+                <span class="material-symbols-outlined text-title-lg text-light-primary flex-shrink-0" aria-hidden="true">bolt</span>
+              </footer>
+            </article>
+
+            <!-- Comparison B: Money Saved -->
+            <article class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-md bg-light-surface-container-low border border-light-outline-variant">
+              <div class="flex-1 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                    <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+                      <span class="material-symbols-outlined text-label-lg" aria-hidden="true">train</span>
+                      <span>SNCB / NMBS Rail Savings</span>
+                    </span>
+                    <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">200 peak days/yr</span>
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-headline-lg-mobile md:text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">
+                      Save up to €2,000 per year
+                    </h3>
+                    <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
+                      €5 peak/trip × 400 trips/yr — free when folded
+                    </p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+                  <div class="h-full p-gutter-md rounded bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Standard Non-Folding Bike</span>
+                    <span class="font-mono text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">€3 off-peak / €5 peak supplement</span>
+                  </div>
+                  <div class="h-full p-gutter-md rounded bg-light-surface border border-light-primary flex flex-col justify-between gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Bisan Folded E-Bike</span>
+                    <span class="font-mono text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">€0 supplement (free transit)</span>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Avoid paying peak rail bike fees on every commute</p>
+                <span class="material-symbols-outlined text-title-lg text-light-primary flex-shrink-0" aria-hidden="true">savings</span>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Bisan Foldable E-Bike Lineup -->
+      <section id="models" class="bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs max-w-2xl">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg" data-i18n="models_title">
+                Bisan 20&#34; Foldable E-Bike Collection
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Compact 20-inch alloy folders built for SNCB/NMBS trains, corporate leasing, and €0.37/km Belgian commutes.
+              </p>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">
+              VAT 21% included
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
+
+            <!-- Model 1: E-FX 3500 (Best Value) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-xl rounded-md bg-light-surface-container-low border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:border-light-primary">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="rounded bg-light-surface border border-light-outline-variant overflow-hidden">
+                  <img src="./images/bisan-e-fx-3500.jpg" alt="Bisan E-FX 3500 compact 20-inch foldable electric bicycle" class="w-full aspect-[4/3] object-cover">
+                </div>
+
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">E-FX 3500</h3>
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Best Value</span>
+                    </div>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">20&#34; Alloy · Ananda 250W · 1x8 Gears · ~60 km</p>
+                  </div>
+                  <span class="font-mono text-headline-sm text-light-primary tabular-nums" data-design-text-token="headline-sm">€1,450</span>
+                </header>
+              </div>
+
+              <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+                <button type="button" onclick="selectBike(&#39;E-FX 3500&#39;, &#39;€1,450&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span data-design-text-token="label-lg">Select E-FX 3500</span>
+                </button>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">From €44/mo (est. net lease)</span>
+              </footer>
+            </article>
+
+            <!-- Model 2: E-Folding F3 (Most Popular) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-xl rounded-md bg-light-surface-container-low border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:border-light-primary">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="rounded bg-light-surface border border-light-outline-variant overflow-hidden">
+                  <img src="./images/bisan-e-folding-f3.jpg" alt="Bisan E-Folding F3 compact 20-inch foldable electric bicycle" class="w-full aspect-[4/3] object-cover">
+                </div>
+
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">E-Folding F3</h3>
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Most Popular</span>
+                    </div>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">20&#34; Alloy · 250W · 1x7 Gears · ~60 km · Rear Rack</p>
+                  </div>
+                  <span class="font-mono text-headline-sm text-light-primary tabular-nums" data-design-text-token="headline-sm">€1,750</span>
+                </header>
+              </div>
+
+              <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+                <button type="button" onclick="selectBike(&#39;E-Folding F3&#39;, &#39;€1,750&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span data-design-text-token="label-lg">Select E-Folding F3</span>
+                </button>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">From €53/mo (est. net lease)</span>
+              </footer>
+            </article>
+
+          </div>
+
+          <!-- More Models Card -->
+          <div class="mt-gutter-lg p-gutter-xl rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
+                Explore the full 20&#34; Electric Folding lineup
+              </h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Also available: E-FX 3600 6S, E-FOLDING F4, Prime, and E-Folding Strike on Bisan’s official collection.
+              </p>
+            </div>
+            <a href="https://en.bisan.com.tr/collections/elektrikli-katlanir-bisikletler" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-light-primary hover:text-light-primary flex-shrink-0">
+              <span data-design-text-token="label-lg" data-i18n="more_models_cta">More Models</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+
+          <!-- Selection Feedback Banner (hidden until user clicks Select) -->
+          <div id="order-feedback" hidden class="mt-gutter-lg p-gutter-lg rounded-md bg-light-primary-container border border-light-primary flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-sm text-light-on-primary-container" aria-hidden="true">check_circle</span>
+              <div>
+                <p id="order-feedback-title" class="font-title text-title-md text-light-on-primary-container" data-design-text-token="title-md">Selected E-FOLDING F3</p>
+                <p class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">Eligible for Cyclis, o2o, B2Bike leasing, ecocheques, and Belgian dealer pickup.</p>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;order-feedback&#39;).hidden = true" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Dismiss selection notice" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Compact Email Us / Workplace Inquiry Form -->
+      <section id="employer-partner" class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+            <span class="inline-flex items-center self-start px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+              B2B &amp; Employee Demand
+            </span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg" data-i18n="partner_title">
+              Email Us / Workplace Inquiry
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Employees: ask HR to partner with Bisan. Employers: request a 100% tax-deductible foldable e-bike fleet quote.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form onsubmit="submitWorkplaceRequest(event)" class="p-gutter-xl rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="company-name" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Company</label>
+                  <input id="company-name" type="text" required placeholder="Antwerp Logistics NV" class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="work-email" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Work / HR Email</label>
+                  <input id="work-email" type="email" required placeholder="hr@company.be" class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="role-type" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Role</label>
+                  <select id="role-type" class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                    <option value="employee">Employee (Nudge HR)</option>
+                    <option value="hr">HR / Fleet Manager</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span data-design-text-token="label-lg" data-i18n="partner_cta">Send Workplace Inquiry</span>
+                </button>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                  Reply within 1 business day (NL / FR / EN)
+                </span>
+              </div>
+
+              <div id="workplace-feedback" hidden class="p-gutter-md rounded bg-light-primary-container text-light-on-primary-container font-body text-body-md" data-design-text-token="body-md">
+                Thank you—our Belgian B2B team received your inquiry and will follow up within 1 business day.
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Clean Compact Footer -->
+    <footer id="dealers" class="bg-light-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Bisan Belgium</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">· Built for Belgian commuters</span>
+          </div>
+          <button type="button" onclick="alertDealer()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-lg" data-i18n="footer_cta">Find an independent Belgian dealer</span>
+          </button>
+        </div>
+
+        <div id="dealer-notice" hidden class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+          <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+            18 independent Belgian partner workshops ready in Brussels, Antwerp, Ghent, Leuven, and Liège.
+          </p>
+          <button type="button" onclick="document.getElementById(&#39;dealer-notice&#39;).hidden = true" aria-label="Close dealer notice" class="font-label text-label-sm text-light-primary hover:underline">
+            <span data-design-text-token="label-sm">Close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md font-body text-label-sm text-light-on-surface-variant">
+          <span data-design-text-token="label-sm">© 2026 Bisan Belgium</span>
+          <div class="flex items-center gap-gutter-lg">
+            <a href="#why-bike" class="hover:text-light-primary" data-design-text-token="label-sm">Why Bike</a>
+            <a href="#time-money" class="hover:text-light-primary" data-design-text-token="label-sm">Time &amp; Money</a>
+            <a href="#models" class="hover:text-light-primary" data-design-text-token="label-sm">Models</a>
+            <a href="#employer-partner" class="hover:text-light-primary" data-design-text-token="label-sm">Workplace Inquiry</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        nav_why: 'Why Bike',
+        nav_savings: 'Time & Money',
+        nav_models: 'Models',
+        nav_employers: 'For Employers',
+        nav_calculator: 'Savings Calculator',
+        nav_cta: 'Partner with Bisan',
+        hero_title: 'Replace your company car with the future of commuting.',
+        hero_subtitle: 'Company bikes and foldable commuter e-bikes for Belgium—unlocking tax-free €0.37/km cycling allowances, corporate leasing, eco-vouchers, and free SNCB/NMBS rail travel.',
+        hero_cta_primary: 'Explore Models',
+        hero_cta_secondary: 'Ask Your Employer to Partner',
+        why_title: 'Why commute by foldable e-bike instead of a car',
+        callout_cta: 'Ask your employer to partner →',
+        savings_title: 'Time & money saved every workday',
+        savings_calc_cta: 'Open Savings Calculator',
+        models_title: 'Bisan 20" Foldable E-Bike Collection',
+        more_models_cta: 'More Models',
+        partner_title: 'Email Us / Workplace Inquiry',
+        partner_cta: 'Send Workplace Inquiry',
+        footer_cta: 'Find an independent Belgian dealer'
+      },
+      nl: {
+        nav_why: 'Waarom Fietsen',
+        nav_savings: 'Tijd & Geld',
+        nav_models: 'Modellen',
+        nav_employers: 'Voor Werkgevers',
+        nav_calculator: 'Besparingscalculator',
+        nav_cta: 'Partner met Bisan',
+        hero_title: 'Vervang uw bedrijfswagen door de toekomst van woon-werkverkeer.',
+        hero_subtitle: 'Bedrijfsfietsen en elektrische vouwfietsen voor België—met belastingvrije €0,37/km fietsvergoeding, fietsleasing, ecocheques en gratis NMBS-treinvervoer.',
+        hero_cta_primary: 'Bekijk Modellen',
+        hero_cta_secondary: 'Vraag uw werkgever om partner te worden',
+        why_title: 'Waarom een elektrische vouwfiets in plaats van de auto',
+        callout_cta: 'Vraag uw werkgever om partner te worden →',
+        savings_title: 'Tijd & geld bespaard op elke werkdag',
+        savings_calc_cta: 'Open Besparingscalculator',
+        models_title: 'Bisan 20" Elektrische Vouwfietsen',
+        more_models_cta: 'Meer Modellen',
+        partner_title: 'E-mail ons / Bedrijfsaanvraag',
+        partner_cta: 'Verstuur Bedrijfsaanvraag',
+        footer_cta: 'Vind een onafhankelijke Belgische dealer'
+      },
+      fr: {
+        nav_why: 'Pourquoi le vélo',
+        nav_savings: 'Temps & Argent',
+        nav_models: 'Modèles',
+        nav_employers: 'Employeurs',
+        nav_calculator: 'Calculateur',
+        nav_cta: 'Partenariat Bisan',
+        hero_title: 'Remplacez votre voiture de société par l’avenir du trajet domicile-travail.',
+        hero_subtitle: 'Vélos d’entreprise et vélos électriques pliants pour la Belgique—indemnité vélo exonérée jusqu’à 0,37 €/km, leasing, éco-chèques et trains SNCB gratuits.',
+        hero_cta_primary: 'Découvrir les Modèles',
+        hero_cta_secondary: 'Demander à votre employeur',
+        why_title: 'Pourquoi choisir le vélo pliant électrique plutôt que la voiture',
+        callout_cta: 'Demander à votre employeur →',
+        savings_title: 'Temps et argent économisés chaque jour',
+        savings_calc_cta: 'Ouvrir le Calculateur',
+        models_title: 'Collection Vélos Électriques Pliants 20" Bisan',
+        more_models_cta: 'Plus de Modèles',
+        partner_title: 'Contactez-nous / Demande Entreprise',
+        partner_cta: 'Envoyer la demande',
+        footer_cta: 'Trouver un revendeur belge indépendant'
+      }
+    };
+
+    function setLanguage(lang) {
+      const dict = translations[lang] || translations.en;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (!dict[key]) return;
+        const innerSpan = el.querySelector('span[data-design-text-token]');
+        if (innerSpan) {
+          innerSpan.textContent = dict[key];
+        } else {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-lang') === lang;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (active) {
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          btn.classList.remove('text-light-on-surface-variant');
+        } else {
+          btn.classList.remove('bg-light-primary', 'text-light-on-primary');
+          btn.classList.add('text-light-on-surface-variant');
+        }
+      });
+    }
+
+    function selectBike(model, price) {
+      const box = document.getElementById('order-feedback');
+      const title = document.getElementById('order-feedback-title');
+      title.textContent = `Selected ${model} (${price})`;
+      box.hidden = false;
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function submitWorkplaceRequest(event) {
+      event.preventDefault();
+      document.getElementById('workplace-feedback').hidden = false;
+    }
+
+    function alertDealer() {
+      const notice = document.getElementById('dealer-notice');
+      notice.hidden = false;
+    }
+  </script>
+
+
+</body></html>

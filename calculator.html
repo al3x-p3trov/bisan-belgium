@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bisan Belgium Employee Mobility Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0F2942',
+              hover: '#0A1D30',
+            },
+            teal: {
+              mobility: '#0D9488',
+              soft: '#E6F7F4',
+            },
+            panel: {
+              DEFAULT: '#F3F5F8',
+              border: '#DCE2EA',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    input[type="range"].mobility-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 9999px;
+      background: #dce2ea;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].mobility-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0F2942;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 41, 66, 0.28);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"].mobility-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+      background: #0A1D30;
+    }
+
+    input[type="range"].mobility-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0F2942;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 41, 66, 0.28);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"].mobility-slider:focus-visible::-webkit-slider-thumb {
+      box-shadow: 0 0 0 4px rgba(15, 41, 66, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-[#E6F7F4] selection:text-[#0F2942]">
+  <div class="min-h-screen flex flex-col">
+    <!-- Slim Brand Bar -->
+    <header class="border-b border-slate-200 bg-white">
+      <div class="h-1 w-full bg-[#0F2942]"></div>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-11 flex items-center justify-between">
+        <div class="inline-flex items-center gap-2">
+          <div class="w-6 h-6 rounded-md bg-[#0F2942] text-white flex items-center justify-center">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="5.5" cy="17.5" r="3.5" />
+              <circle cx="18.5" cy="17.5" r="3.5" />
+              <path d="M5.5 17.5 10 9.5h4.5l4 8" />
+              <path d="M10 9.5 8 6.5H6" />
+              <path d="M14.5 9.5 16 6.5h2" />
+            </svg>
+          </div>
+          <span class="text-sm font-semibold text-[#0F2942] tracking-tight">Bisan Belgium</span>
+        </div>
+        <div class="inline-flex items-center gap-3">
+          <a href="./index.html" class="text-xs font-medium text-slate-500 hover:text-[#0F2942] transition-colors">← Back to Bisan Belgium</a>
+          <span class="hidden sm:inline text-xs font-medium text-slate-500">Employee mobility calculator</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+      <!-- Compact Calculator Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- Left Column: Calculator Inputs -->
+        <section aria-label="Configure your commute" class="lg:col-span-6 rounded-2xl bg-[#F3F5F8] border border-[#DCE2EA] p-4 sm:p-5 flex flex-col justify-between space-y-3.5">
+          <div>
+            <h1 class="text-base font-semibold text-[#0F2942]">Configure your commute</h1>
+            <p class="text-xs text-slate-500 mt-0.5">Select a Bisan 20" foldable e-bike (Belgian retail, 21% VAT included).</p>
+          </div>
+
+          <!-- 1. Model selector (2 cards) -->
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1.5">1. Choose your Bisan 20" foldable e-bike</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="radiogroup" aria-label="Bisan e-bike model">
+              <!-- Card 1: E-FX 3500 -->
+              <button
+                type="button"
+                id="model-efx3500"
+                data-model="efx3500"
+                data-price="1450"
+                role="radio"
+                aria-checked="false"
+                class="model-card text-left rounded-xl bg-white border-2 border-slate-200 p-3 transition-all hover:border-[#0F2942]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2942]"
+              >
+                <div class="flex items-start justify-between gap-2 mb-1">
+                  <span class="inline-flex items-center rounded-full bg-slate-100 text-slate-700 px-2 py-0.5 text-[11px] font-medium">
+                    Best value
+                  </span>
+                  <span class="model-check w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center transition-colors">
+                    <svg class="w-2.5 h-2.5 text-white hidden" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="font-semibold text-[#0F2942] text-sm">E-FX 3500</div>
+                <div class="text-lg font-bold text-[#0F2942] mt-0.5 tabular-nums">€1,450</div>
+                <div class="text-[11px] font-medium text-[#0D9488] mt-0.5">~€44/mo net Cafetariaplan (0% BiK)</div>
+              </button>
+
+              <!-- Card 2: E-Folding F3 -->
+              <button
+                type="button"
+                id="model-efoldingf3"
+                data-model="efoldingf3"
+                data-price="1750"
+                role="radio"
+                aria-checked="true"
+                class="model-card text-left rounded-xl bg-white border-2 border-[#0F2942] p-3 transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2942]"
+              >
+                <div class="flex items-start justify-between gap-2 mb-1">
+                  <span class="inline-flex items-center rounded-full bg-[#E6F7F4] text-[#0D9488] px-2 py-0.5 text-[11px] font-medium">
+                    Most popular
+                  </span>
+                  <span class="model-check w-4 h-4 rounded-full border-2 border-[#0F2942] bg-[#0F2942] flex items-center justify-center transition-colors">
+                    <svg class="w-2.5 h-2.5 text-white" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="font-semibold text-[#0F2942] text-sm">E-Folding F3</div>
+                <div class="text-lg font-bold text-[#0F2942] mt-0.5 tabular-nums">€1,750</div>
+                <div class="text-[11px] font-medium text-[#0D9488] mt-0.5">~€53/mo net Cafetariaplan (0% BiK)</div>
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1.5">
+              Illustrative lease estimate; exact net leasing cost depends on your employer's policy and tax bracket.
+            </p>
+          </div>
+
+          <!-- 2. One-way commute distance slider -->
+          <div class="rounded-xl bg-white border border-slate-200/90 px-3.5 py-3">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <label for="distance-slider" class="text-xs sm:text-sm font-medium text-slate-700">
+                2. One-way commute distance
+              </label>
+              <span id="distance-value" class="text-xs font-semibold text-[#0D9488] bg-[#E6F7F4] px-2.5 py-0.5 rounded-full tabular-nums">
+                8 km (16 km/day)
+              </span>
+            </div>
+            <input
+              id="distance-slider"
+              type="range"
+              min="2"
+              max="20"
+              step="1"
+              value="8"
+              class="mobility-slider"
+            />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1 tabular-nums">
+              <span>2 km</span>
+              <span>11 km</span>
+              <span>20 km</span>
+            </div>
+          </div>
+
+          <!-- 3. Commuting days per week slider -->
+          <div class="rounded-xl bg-white border border-slate-200/90 px-3.5 py-3">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <label for="days-slider" class="text-xs sm:text-sm font-medium text-slate-700">
+                3. Commuting days per week
+              </label>
+              <span id="days-value" class="text-xs font-semibold text-[#0D9488] bg-[#E6F7F4] px-2.5 py-0.5 rounded-full tabular-nums">
+                4 days (~200 workdays/yr)
+              </span>
+            </div>
+            <input
+              id="days-slider"
+              type="range"
+              min="1"
+              max="5"
+              step="1"
+              value="4"
+              class="mobility-slider"
+            />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1 tabular-nums">
+              <span>1 day (50/yr)</span>
+              <span>3 days (150/yr)</span>
+              <span>5 days (250/yr)</span>
+            </div>
+          </div>
+
+          <!-- 4 & 5. Bike + SNCB/NMBS Train & Peak/Off-peak -->
+          <div class="rounded-xl bg-white border border-slate-200/90 px-3.5 py-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <label for="train-toggle" class="text-xs sm:text-sm font-medium text-slate-800 cursor-pointer">
+                  4. Bike + SNCB/NMBS Train
+                </label>
+                <p class="text-[11px] text-slate-500 mt-0.5">
+                  Folded 20" bikes board free; non-folding bikes pay per single trip.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="train-toggle"
+                role="switch"
+                aria-checked="true"
+                class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[#0F2942] transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2942] focus-visible:ring-offset-2"
+              >
+                <span class="sr-only">Bike + SNCB/NMBS Train</span>
+                <span
+                  id="train-toggle-knob"
+                  class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-5"
+                ></span>
+              </button>
+            </div>
+
+            <!-- 5. Peak vs Off-peak (visible when train toggle is on) -->
+            <div id="train-tariff-container" class="pt-2.5 border-t border-slate-100">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <span class="text-xs font-medium text-slate-600">Train boarding window</span>
+                <div class="inline-grid grid-cols-2 rounded-lg bg-[#F3F5F8] p-1 border border-[#DCE2EA]" role="group" aria-label="Train time window">
+                  <button
+                    type="button"
+                    id="tariff-peak"
+                    data-tariff="peak"
+                    class="tariff-btn rounded-md px-2.5 py-1 text-xs font-medium transition-all bg-[#0F2942] text-white shadow-sm"
+                  >
+                    Peak (€5/trip)
+                  </button>
+                  <button
+                    type="button"
+                    id="tariff-offpeak"
+                    data-tariff="offpeak"
+                    class="tariff-btn rounded-md px-2.5 py-1 text-xs font-medium transition-all text-slate-600 hover:text-[#0F2942]"
+                  >
+                    Off-peak (€3/trip)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Optional checkbox: Eco-Vouchers -->
+          <label for="eco-checkbox" class="flex items-start gap-2.5 rounded-xl bg-white border border-slate-200/90 px-3.5 py-3 cursor-pointer hover:border-[#0F2942]/40 transition-colors">
+            <input
+              id="eco-checkbox"
+              type="checkbox"
+              class="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0F2942] accent-[#0F2942] focus:ring-[#0F2942] cursor-pointer"
+            />
+            <div class="flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-medium text-slate-800">Apply €500 Eco-Vouchers (2 yrs)</span>
+                <span class="text-[11px] font-semibold text-[#0D9488] bg-[#E6F7F4] px-2 py-0.5 rounded-full">-€500 upfront</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">
+                Deduct two years of Eco-Vouchers (€250/yr) from your net bike price.
+              </p>
+            </div>
+          </label>
+        </section>
+
+        <!-- Right Column: Tight, High-Contrast "You save vs. you lose" Panel -->
+        <section aria-label="Live results: you save vs. you lose" class="lg:col-span-6 rounded-2xl bg-[#F3F5F8] border border-[#DCE2EA] p-4 sm:p-5 flex flex-col justify-between space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold text-[#0F2942]">You save vs. you lose</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Live annual comparison across your three commute options.</p>
+            </div>
+            <span id="payback-pill" class="inline-flex items-center rounded-full bg-[#0D9488] text-white px-3 py-1 text-xs font-semibold tabular-nums shadow-xs">
+              Payback: 6.6 months
+            </span>
+          </div>
+
+          <!-- 4 Live Calculated Figures Grid -->
+          <div class="grid grid-cols-2 gap-2">
+            <div class="rounded-xl bg-white border border-slate-200/90 px-3 py-2.5">
+              <div class="text-[11px] text-slate-500">Tax-free Fietsvergoeding</div>
+              <div id="metric-allowance" class="text-base sm:text-lg font-bold text-[#0D9488] tabular-nums">€1,184/yr</div>
+              <div id="metric-allowance-note" class="text-[11px] text-slate-400">€0.37/km (max €3,700/yr)</div>
+            </div>
+            <div class="rounded-xl bg-white border border-slate-200/90 px-3 py-2.5">
+              <div class="text-[11px] text-slate-500">Train fee saved</div>
+              <div id="metric-train" class="text-base sm:text-lg font-bold text-[#0D9488] tabular-nums">€2,000/yr</div>
+              <div id="metric-train-note" class="text-[11px] text-slate-400">€0 folded vs. €5 peak/trip</div>
+            </div>
+            <div class="rounded-xl bg-white border border-slate-200/90 px-3 py-2.5">
+              <div class="text-[11px] text-slate-500">Time saved vs. non-electric</div>
+              <div id="metric-time" class="text-base sm:text-lg font-bold text-[#0D9488] tabular-nums">76 hrs/yr</div>
+              <div id="metric-time-note" class="text-[11px] text-slate-400">~23 min/day (~21 vs. 14 km/h)</div>
+            </div>
+            <div class="rounded-xl bg-white border border-slate-200/90 px-3 py-2.5">
+              <div class="text-[11px] text-slate-500">Estimated payback</div>
+              <div id="metric-payback" class="text-base sm:text-lg font-bold text-[#0F2942] tabular-nums">6.6 months</div>
+              <div id="metric-payback-note" class="text-[11px] text-slate-400">On €1,750 bike price</div>
+            </div>
+          </div>
+
+          <!-- Verdict Card 1: Bisan 20" Foldable E-Bike (YOU SAVE) -->
+          <div class="rounded-xl bg-[#0F2942] text-white p-3.5 shadow-sm space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 id="verdict-bisan-title" class="text-sm font-semibold">Bisan E-Folding F3 (20" foldable e-bike)</h3>
+              <span class="rounded-full bg-[#0D9488] text-white px-2.5 py-0.5 text-[11px] font-semibold shrink-0">
+                You save
+              </span>
+            </div>
+            <p id="verdict-bisan-text" class="text-xs text-slate-200 leading-relaxed">
+              You save <strong class="text-white font-semibold">€3,184/year</strong> (€1,184 tax-free allowance + €2,000 avoided train fees) and <strong class="text-white font-semibold">~23 min/day (76 hrs/year)</strong> with electric assist. Your €1,750 bike pays for itself in <strong class="text-white font-semibold">6.6 months</strong>.
+            </p>
+            <div class="pt-1.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300 tabular-nums">
+              <span id="verdict-bisan-pace">Pace: ~21 km/h (46 min/day)</span>
+              <span id="verdict-bisan-net" class="text-[#5EEAD4] font-semibold">Total annual benefit: +€3,184/yr</span>
+            </div>
+          </div>
+
+          <!-- Verdict Card 2: Standard Non-Folding E-Bike (YOU LOSE MONEY) -->
+          <div id="verdict-std-card" class="rounded-xl bg-white border-2 border-rose-200 p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-[#0F2942]">Standard non-folding e-bike</h3>
+              <span id="verdict-std-badge" class="rounded-full bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-0.5 text-[11px] font-semibold shrink-0">
+                You lose money
+              </span>
+            </div>
+            <p id="verdict-std-text" class="text-xs text-slate-600 leading-relaxed">
+              Because a standard e-bike does not fold, <strong class="text-rose-700 font-semibold">you lose €2,000/year</strong> on SNCB/NMBS bike supplements (€5 peak per single journey × 400 trips), leaving you <strong class="text-rose-700 font-semibold">-€816/year</strong> behind—plus boarding is subject to train space.
+            </p>
+            <div class="pt-1.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 tabular-nums">
+              <span id="verdict-std-pace">Pace: ~21 km/h (46 min/day)</span>
+              <span id="verdict-std-loss" class="font-semibold text-rose-700">Annual train fee loss: -€2,000/yr</span>
+            </div>
+          </div>
+
+          <!-- Verdict Card 3: Non-Electric Folding Bike (YOU LOSE TIME) -->
+          <div class="rounded-xl bg-white border-2 border-amber-200 p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-[#0F2942]">Non-electric folding bike</h3>
+              <span class="rounded-full bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 text-[11px] font-semibold shrink-0">
+                You lose time
+              </span>
+            </div>
+            <p id="verdict-nonelec-text" class="text-xs text-slate-600 leading-relaxed">
+              It folds onto trains for free, but without electric assist <strong class="text-amber-800 font-semibold">you lose ~23 min/day (76 hours/year)</strong> pedaling at ~14 km/h instead of ~21 km/h—and face headwinds and hills unassisted.
+            </p>
+            <div class="pt-1.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 tabular-nums">
+              <span id="verdict-nonelec-pace">Pace: ~14 km/h (69 min/day)</span>
+              <span id="verdict-nonelec-loss" class="font-semibold text-amber-800">Time lost: -76 hrs/yr (~23 min/day)</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Compact Footer Note & Partner CTA -->
+      <footer class="mt-5 pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <p class="text-[11px] text-slate-500 max-w-2xl leading-relaxed">
+          All figures are illustrative examples based on Belgian cycling allowance rules (€0.37/km, max €3,700/year), Belgian retail pricing (21% VAT included), and standard SNCB/NMBS bicycle supplement tariffs. Real leasing and tax outcomes depend on employer policy and tax bracket.
+        </p>
+
+        <button
+          type="button"
+          id="partner-cta-btn"
+          class="inline-flex items-center justify-center gap-2 shrink-0 rounded-xl bg-[#0F2942] hover:bg-[#0A1D30] text-white text-xs sm:text-sm font-medium px-4 py-2.5 shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2942] focus-visible:ring-offset-2"
+        >
+          <span>Ask your employer to partner</span>
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+          </svg>
+        </button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Employer Partner Modal -->
+  <div
+    id="partner-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="w-full max-w-lg rounded-2xl bg-white border border-slate-200 shadow-xl p-6 space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h3 id="modal-title" class="text-lg font-semibold text-[#0F2942]">Share with your HR or Mobility team</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Copy this personalized summary to request Bisan Belgium in your company's mobility or cafeteria plan.</p>
+        </div>
+        <button
+          type="button"
+          id="modal-close-btn"
+          class="rounded-lg p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+          aria-label="Close modal"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+          </svg>
+        </button>
+      </div>
+
+      <textarea
+        id="hr-email-preview"
+        rows="9"
+        readonly
+        class="w-full rounded-xl bg-[#F3F5F8] border border-[#DCE2EA] p-3.5 text-xs text-slate-700 leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+      ></textarea>
+
+      <div class="flex flex-wrap items-center justify-end gap-2.5">
+        <button
+          type="button"
+          id="copy-message-btn"
+          class="rounded-xl border border-[#DCE2EA] bg-[#F3F5F8] hover:bg-[#E6F7F4] text-[#0F2942] text-xs font-medium px-4 py-2 transition-colors"
+        >
+          Copy message
+        </button>
+        <a
+          id="mailto-link"
+          href="#"
+          class="rounded-xl bg-[#0F2942] hover:bg-[#0A1D30] text-white text-xs font-medium px-4 py-2 transition-colors"
+        >
+          Open in email app
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const MODELS = {
+        efx3500: { name: 'E-FX 3500', price: 1450, leaseNet: 44 },
+        efoldingf3: { name: 'E-Folding F3', price: 1750, leaseNet: 53 },
+      };
+
+      const state = {
+        modelKey: 'efoldingf3',
+        distanceKm: 8,
+        daysPerWeek: 4,
+        trainEnabled: true,
+        trainPeak: true,
+        ecoVouchers: false,
+      };
+
+      // Inputs
+      const modelCards = document.querySelectorAll('.model-card');
+      const distanceSlider = document.getElementById('distance-slider');
+      const distanceValueEl = document.getElementById('distance-value');
+      const daysSlider = document.getElementById('days-slider');
+      const daysValueEl = document.getElementById('days-value');
+      const trainToggle = document.getElementById('train-toggle');
+      const trainToggleKnob = document.getElementById('train-toggle-knob');
+      const trainTariffContainer = document.getElementById('train-tariff-container');
+      const tariffBtns = document.querySelectorAll('.tariff-btn');
+      const ecoCheckbox = document.getElementById('eco-checkbox');
+
+      // Metrics
+      const paybackPill = document.getElementById('payback-pill');
+      const metricAllowance = document.getElementById('metric-allowance');
+      const metricAllowanceNote = document.getElementById('metric-allowance-note');
+      const metricTrain = document.getElementById('metric-train');
+      const metricTrainNote = document.getElementById('metric-train-note');
+      const metricTime = document.getElementById('metric-time');
+      const metricTimeNote = document.getElementById('metric-time-note');
+      const metricPayback = document.getElementById('metric-payback');
+      const metricPaybackNote = document.getElementById('metric-payback-note');
+
+      // Verdicts
+      const verdictBisanTitle = document.getElementById('verdict-bisan-title');
+      const verdictBisanText = document.getElementById('verdict-bisan-text');
+      const verdictBisanPace = document.getElementById('verdict-bisan-pace');
+      const verdictBisanNet = document.getElementById('verdict-bisan-net');
+
+      const verdictStdCard = document.getElementById('verdict-std-card');
+      const verdictStdBadge = document.getElementById('verdict-std-badge');
+      const verdictStdText = document.getElementById('verdict-std-text');
+      const verdictStdPace = document.getElementById('verdict-std-pace');
+      const verdictStdLoss = document.getElementById('verdict-std-loss');
+
+      const verdictNonelecText = document.getElementById('verdict-nonelec-text');
+      const verdictNonelecPace = document.getElementById('verdict-nonelec-pace');
+      const verdictNonelecLoss = document.getElementById('verdict-nonelec-loss');
+
+      // Modal
+      const partnerCtaBtn = document.getElementById('partner-cta-btn');
+      const partnerModal = document.getElementById('partner-modal');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const hrEmailPreview = document.getElementById('hr-email-preview');
+      const copyMessageBtn = document.getElementById('copy-message-btn');
+      const mailtoLink = document.getElementById('mailto-link');
+
+      function formatEuro(amount) {
+        return '€' + Math.round(amount).toLocaleString('en-US');
+      }
+
+      function formatSignedEuro(amount) {
+        const r = Math.round(amount);
+        if (r > 0) return '+€' + r.toLocaleString('en-US');
+        if (r < 0) return '-€' + Math.abs(r).toLocaleString('en-US');
+        return '€0';
+      }
+
+      function updateSliderTrack(slider) {
+        const min = Number(slider.min);
+        const max = Number(slider.max);
+        const val = Number(slider.value);
+        const pct = ((val - min) / (max - min)) * 100;
+        slider.style.background = `linear-gradient(to right, #0F2942 0%, #0F2942 ${pct}%, #DCE2EA ${pct}%, #DCE2EA 100%)`;
+      }
+
+      function calculate() {
+        const model = MODELS[state.modelKey];
+        const workdays = state.daysPerWeek * 50;
+        const roundTripKm = state.distanceKm * 2;
+
+        // Annual tax-free Fietsvergoeding (capped at €3,700/yr)
+        const rawAllowance = Math.round(roundTripKm * workdays * 0.37 * 100) / 100;
+        const allowanceCapped = rawAllowance > 3700;
+        const annualAllowance = Math.min(3700, rawAllowance);
+
+        // Annual train fee saved (vs. €3 off-peak / €5 peak per single journey)
+        const tripFee = state.trainPeak ? 5 : 3;
+        const annualTrips = workdays * 2;
+        const annualTrainSaved = state.trainEnabled ? annualTrips * tripFee : 0;
+
+        // Time saved (~21 km/h e-bike vs. ~14 km/h non-electric folder)
+        const dailyMinutesEBike = (roundTripKm / 21) * 60;
+        const dailyMinutesNonElec = (roundTripKm / 14) * 60;
+        const dailySavedMinutes = dailyMinutesNonElec - dailyMinutesEBike;
+        const annualSavedHours = (dailySavedMinutes * workdays) / 60;
+
+        // Estimated payback period in months
+        const voucherDeduction = state.ecoVouchers ? 500 : 0;
+        const netBikePrice = Math.max(0, model.price - voucherDeduction);
+        const annualCombinedReturn = annualAllowance + annualTrainSaved;
+        const monthlyReturn = annualCombinedReturn / 12;
+        const paybackMonths = monthlyReturn > 0 ? netBikePrice / monthlyReturn : 0;
+
+        return {
+          model,
+          workdays,
+          roundTripKm,
+          annualAllowance,
+          allowanceCapped,
+          tripFee,
+          annualTrips,
+          annualTrainSaved,
+          dailyMinutesEBike,
+          dailyMinutesNonElec,
+          dailySavedMinutes,
+          annualSavedHours,
+          netBikePrice,
+          annualCombinedReturn,
+          paybackMonths,
+        };
+      }
+
+      function render() {
+        const res = calculate();
+        const savedMinDay = Math.round(res.dailySavedMinutes);
+        const savedHrsYr = Math.round(res.annualSavedHours);
+        const ebikeMinDay = Math.round(res.dailyMinutesEBike);
+        const nonelecMinDay = Math.round(res.dailyMinutesNonElec);
+        const paybackStr = res.paybackMonths.toFixed(1);
+        const modeLabel = state.trainPeak ? 'peak' : 'off-peak';
+
+        // Slider labels & track fills
+        distanceValueEl.textContent = `${state.distanceKm} km (${res.roundTripKm} km/day)`;
+        daysValueEl.textContent = `${state.daysPerWeek} ${state.daysPerWeek === 1 ? 'day' : 'days'} (~${res.workdays} workdays/yr)`;
+        updateSliderTrack(distanceSlider);
+        updateSliderTrack(daysSlider);
+
+        // Live 4 metrics
+        paybackPill.textContent = `Payback: ${paybackStr} months`;
+        metricAllowance.textContent = `${formatEuro(res.annualAllowance)}/yr`;
+        metricAllowanceNote.textContent = res.allowanceCapped
+          ? 'Capped at €3,700/yr tax-free ceiling'
+          : `${state.distanceKm} km × 2 × ${res.workdays} days × €0.37`;
+
+        metricTrain.textContent = `${formatEuro(res.annualTrainSaved)}/yr`;
+        metricTrainNote.textContent = state.trainEnabled
+          ? `€0 folded vs. €${res.tripFee} ${modeLabel}/trip`
+          : 'Train toggle off (bike-only)';
+
+        metricTime.textContent = `${savedHrsYr} hrs/yr`;
+        metricTimeNote.textContent = `~${savedMinDay} min/day (~21 vs. 14 km/h)`;
+
+        metricPayback.textContent = `${paybackStr} months`;
+        metricPaybackNote.textContent = state.ecoVouchers
+          ? `On ${formatEuro(res.netBikePrice)} after €500 vouchers`
+          : `On ${formatEuro(res.netBikePrice)} bike price`;
+
+        // Verdict 1: Bisan 20" Foldable E-Bike (You save)
+        verdictBisanTitle.textContent = `Bisan ${res.model.name} (20" foldable e-bike)`;
+        if (state.trainEnabled) {
+          verdictBisanText.innerHTML = `You save <strong class="text-white font-semibold">${formatEuro(res.annualCombinedReturn)}/year</strong> (${formatEuro(res.annualAllowance)} tax-free allowance + ${formatEuro(res.annualTrainSaved)} avoided train fees) and <strong class="text-white font-semibold">~${savedMinDay} min/day (${savedHrsYr} hrs/year)</strong> with electric assist. Your ${formatEuro(res.netBikePrice)} bike pays for itself in <strong class="text-white font-semibold">${paybackStr} months</strong>.`;
+          verdictBisanNet.textContent = `Total annual benefit: ${formatSignedEuro(res.annualCombinedReturn)}/yr`;
+        } else {
+          verdictBisanText.innerHTML = `You earn <strong class="text-white font-semibold">${formatEuro(res.annualAllowance)}/year</strong> in tax-free cycling allowance and save <strong class="text-white font-semibold">~${savedMinDay} min/day (${savedHrsYr} hrs/year)</strong> compared to a non-electric folder. Your ${formatEuro(res.netBikePrice)} bike pays for itself in <strong class="text-white font-semibold">${paybackStr} months</strong>.`;
+          verdictBisanNet.textContent = `Annual allowance: ${formatSignedEuro(res.annualAllowance)}/yr`;
+        }
+        verdictBisanPace.textContent = `Pace: ~21 km/h (${ebikeMinDay} min/day)`;
+
+        // Verdict 2: Standard Non-Folding E-Bike (You lose money on train supplements)
+        verdictStdPace.textContent = `Pace: ~21 km/h (${ebikeMinDay} min/day)`;
+        if (state.trainEnabled) {
+          const netAfterTrain = res.annualAllowance - res.annualTrainSaved;
+          const comparisonWord = netAfterTrain < 0
+            ? `leaving you <strong class="text-rose-700 font-semibold">${formatSignedEuro(netAfterTrain)}/year</strong> behind`
+            : `cutting your ${formatEuro(res.annualAllowance)} allowance down to <strong class="text-rose-700 font-semibold">${formatSignedEuro(netAfterTrain)}/year</strong>`;
+
+          verdictStdCard.className = 'rounded-xl bg-white border-2 border-rose-200 p-3.5 space-y-1.5';
+          verdictStdBadge.textContent = 'You lose money';
+          verdictStdBadge.className = 'rounded-full bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-0.5 text-[11px] font-semibold shrink-0';
+          verdictStdText.innerHTML = `Because a standard e-bike does not fold, <strong class="text-rose-700 font-semibold">you lose ${formatEuro(res.annualTrainSaved)}/year</strong> on SNCB/NMBS bike supplements (€${res.tripFee} ${modeLabel} per single journey × ${res.annualTrips} trips), ${comparisonWord}—plus boarding is subject to train space.`;
+          verdictStdLoss.textContent = `Annual train fee loss: -${formatEuro(res.annualTrainSaved)}/yr`;
+          verdictStdLoss.className = 'font-semibold text-rose-700';
+        } else {
+          const potentialLoss = res.annualTrips * res.tripFee;
+          verdictStdCard.className = 'rounded-xl bg-white border border-slate-200 p-3.5 space-y-1.5';
+          verdictStdBadge.textContent = 'No train selected';
+          verdictStdBadge.className = 'rounded-full bg-slate-100 text-slate-600 px-2.5 py-0.5 text-[11px] font-semibold shrink-0';
+          verdictStdText.innerHTML = `For bike-only commutes you avoid train fees (€0/yr), but if you ever take the train on rainy days a non-folding e-bike costs €${res.tripFee} ${modeLabel} per single journey (up to <strong class="text-slate-800 font-semibold">${formatEuro(potentialLoss)}/year</strong> for regular train commuters).`;
+          verdictStdLoss.textContent = 'Train fee loss: €0/yr (train toggle off)';
+          verdictStdLoss.className = 'font-medium text-slate-600';
+        }
+
+        // Verdict 3: Non-Electric Folding Bike (You lose time)
+        verdictNonelecText.innerHTML = `It folds onto trains for free, but without electric assist <strong class="text-amber-800 font-semibold">you lose ~${savedMinDay} min/day (${savedHrsYr} hours/year)</strong> pedaling at ~14 km/h instead of ~21 km/h—and face headwinds and hills unassisted.`;
+        verdictNonelecPace.textContent = `Pace: ~14 km/h (${nonelecMinDay} min/day)`;
+        verdictNonelecLoss.textContent = `Time lost: -${savedHrsYr} hrs/yr (~${savedMinDay} min/day)`;
+
+        // Update HR email draft
+        const emailBody = [
+          'Hi [HR / Mobility Team],',
+          '',
+          'I would love to explore adding Bisan Belgium 20" foldable e-bikes to our employee mobility or cafeteria plan.',
+          '',
+          'Here is what my commute looks like using the Bisan Belgium Employee Mobility Calculator:',
+          `• Selected model: Bisan ${res.model.name} (€${res.model.price.toLocaleString('en-US')} VAT incl., ~€${res.model.leaseNet}/mo net via Cafetariaplan${state.ecoVouchers ? ', ' + formatEuro(res.netBikePrice) + ' after €500 Eco-Vouchers' : ''})`,
+          `• Commute profile: ${state.distanceKm} km one-way, ${state.daysPerWeek} days/week (~${res.workdays} workdays/year)`,
+          `• Tax-free Fietsvergoeding: ${formatEuro(res.annualAllowance)}/year`,
+          state.trainEnabled
+            ? `• Avoided SNCB/NMBS train supplements: ${formatEuro(res.annualTrainSaved)}/year (folded bikes board free vs. €${res.tripFee} ${modeLabel}/trip)`
+            : '• SNCB/NMBS train flexibility: folds compactly at €0 supplement whenever needed',
+          `• Time saved vs. a non-electric folder: ~${savedHrsYr} hours/year (~${savedMinDay} min/day)`,
+          `• Illustrative payback period: ${paybackStr} months`,
+          '',
+          'Could we look into a Bisan Belgium partnership for our team?',
+          '',
+          'Best regards,',
+          '[Your Name]',
+        ].join('\n');
+
+        hrEmailPreview.value = emailBody;
+        const subject = encodeURIComponent('Employee mobility suggestion: Bisan Belgium 20" foldable e-bikes');
+        const body = encodeURIComponent(emailBody);
+        mailtoLink.href = `mailto:?subject=${subject}&body=${body}`;
+      }
+
+      // Model selection
+      modelCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          state.modelKey = card.dataset.model;
+          modelCards.forEach((c) => {
+            const isSelected = c.dataset.model === state.modelKey;
+            c.setAttribute('aria-checked', String(isSelected));
+            const checkCircle = c.querySelector('.model-check');
+            const checkSvg = checkCircle.querySelector('svg');
+            if (isSelected) {
+              c.classList.remove('border-slate-200');
+              c.classList.add('border-[#0F2942]', 'shadow-sm');
+              checkCircle.classList.remove('border-slate-300');
+              checkCircle.classList.add('border-[#0F2942]', 'bg-[#0F2942]');
+              checkSvg.classList.remove('hidden');
+            } else {
+              c.classList.remove('border-[#0F2942]', 'shadow-sm');
+              c.classList.add('border-slate-200');
+              checkCircle.classList.remove('border-[#0F2942]', 'bg-[#0F2942]');
+              checkCircle.classList.add('border-slate-300');
+              checkSvg.classList.add('hidden');
+            }
+          });
+          render();
+        });
+      });
+
+      // Sliders
+      distanceSlider.addEventListener('input', (e) => {
+        state.distanceKm = Number(e.target.value);
+        render();
+      });
+
+      daysSlider.addEventListener('input', (e) => {
+        state.daysPerWeek = Number(e.target.value);
+        render();
+      });
+
+      // Train toggle
+      trainToggle.addEventListener('click', () => {
+        state.trainEnabled = !state.trainEnabled;
+        trainToggle.setAttribute('aria-checked', String(state.trainEnabled));
+
+        if (state.trainEnabled) {
+          trainToggle.classList.remove('bg-slate-300');
+          trainToggle.classList.add('bg-[#0F2942]');
+          trainToggleKnob.classList.remove('translate-x-0');
+          trainToggleKnob.classList.add('translate-x-5');
+          trainTariffContainer.classList.remove('hidden');
+        } else {
+          trainToggle.classList.remove('bg-[#0F2942]');
+          trainToggle.classList.add('bg-slate-300');
+          trainToggleKnob.classList.remove('translate-x-5');
+          trainToggleKnob.classList.add('translate-x-0');
+          trainTariffContainer.classList.add('hidden');
+        }
+        render();
+      });
+
+      // Tariff toggle
+      tariffBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.trainPeak = btn.dataset.tariff === 'peak';
+          tariffBtns.forEach((b) => {
+            const active = (b.dataset.tariff === 'peak') === state.trainPeak;
+            if (active) {
+              b.classList.add('bg-[#0F2942]', 'text-white', 'shadow-sm');
+              b.classList.remove('text-slate-600', 'hover:text-[#0F2942]');
+            } else {
+              b.classList.remove('bg-[#0F2942]', 'text-white', 'shadow-sm');
+              b.classList.add('text-slate-600', 'hover:text-[#0F2942]');
+            }
+          });
+          render();
+        });
+      });
+
+      // Eco-vouchers checkbox
+      ecoCheckbox.addEventListener('change', (e) => {
+        state.ecoVouchers = e.target.checked;
+        render();
+      });
+
+      // Modal controls
+      function openModal() {
+        partnerModal.classList.remove('hidden');
+        partnerModal.classList.add('flex');
+      }
+
+      function closeModal() {
+        partnerModal.classList.add('hidden');
+        partnerModal.classList.remove('flex');
+      }
+
+      partnerCtaBtn.addEventListener('click', openModal);
+      modalCloseBtn.addEventListener('click', closeModal);
+      partnerModal.addEventListener('click', (e) => {
+        if (e.target === partnerModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !partnerModal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      copyMessageBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(hrEmailPreview.value);
+          copyMessageBtn.textContent = 'Copied!';
+          setTimeout(() => {
+            copyMessageBtn.textContent = 'Copy message';
+          }, 2000);
+        } catch {
+          hrEmailPreview.select();
+          document.execCommand('copy');
+          copyMessageBtn.textContent = 'Copied!';
+          setTimeout(() => {
+            copyMessageBtn.textContent = 'Copy message';
+          }, 2000);
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
